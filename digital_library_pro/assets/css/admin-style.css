@@ -1,0 +1,52 @@
+:root {
+    --primary-green: #1B3C33;
+    --accent-orange: #D46A3C;
+    --background-cream: #F9F7F2;
+    --sidebar-width: 280px;
+}
+
+.admin-body {
+    background-color: var(--background-cream);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Glassmorphism Sidebar */
+.glass-sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: var(--primary-green);
+    min-height: 100vh;
+    color: white;
+    transition: all 0.3s;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar-header {
+    padding: 30px;
+    background: rgba(0,0,0,0.1);
+}
+
+.sidebar-header h3 span {
+    color: var(--accent-orange);
+}
+
+#sidebar ul li a {
+    padding: 15px 30px;
+    display: block;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+#sidebar ul li a:hover, #sidebar ul li.active > a {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    border-left: 5px solid var(--accent-orange);
+}
+
+/* Content Area */
+#page-content-wrapper {
+    width: 100%;
+}

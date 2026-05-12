@@ -1,0 +1,48 @@
+/* 1. Fade-in Up (For Sections and Text) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* 2. Smooth Hover for Cards (Style Analysis for Cards) */
+.hover-lift {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(27, 60, 51, 0.15) !important;
+}
+
+/* 3. Pulse Effect for Important Buttons (Micro-Interactions) */
+@keyframes pulse-soft {
+    0% { box-shadow: 0 0 0 0 rgba(212, 106, 60, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 106, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 106, 60, 0); }
+}
+
+.pulse-btn {
+    animation: pulse-soft 2s infinite;
+}
+
+/* 4. Skeleton Shimmer (Loading state look) */
+@keyframes shimmer {
+    0% { background-position: -468px 0; }
+    100% { background-position: 468px 0; }
+}
+
+.shimmer {
+    background: linear-gradient(to right, #eeeeee 8%, #dddddd 18%, #eeeeee 33%);
+    background-size: 800px 104px;
+    animation: shimmer 1.5s linear infinite;
+}

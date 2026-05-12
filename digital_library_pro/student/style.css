@@ -1,0 +1,277 @@
+
+    :root {
+        --primary-green: #1b3c33;
+        --accent-orange: #d46a3c;
+        --soft-bg: #132a24; 
+    }
+
+    body { 
+        background-color: var(--soft-bg); 
+        font-family: 'Inter', sans-serif; 
+        overflow-x: hidden;
+        color: #ffffff; 
+    }
+
+    /* Navbar Glass Style */
+    .navbar {
+        background: rgba(27, 60, 51, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding: 0.8rem 2rem;
+        z-index: 1050;
+    }
+    
+    .navbar .fw-bold { color: #ffffff !important; }
+    .navbar small.text-muted { color: rgba(255,255,255,0.6) !important; }
+
+    .logo-sq {
+        background: #ffffff;
+        width: 38px; height: 38px;
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .logo-sq i { color: var(--primary-green) !important; }
+
+    .profile-sq {
+        width: 40px; height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; transition: 0.3s;
+    }
+    .profile-sq:hover { background: var(--accent-orange); border-color: var(--accent-orange); }
+
+    /* Welcome Card - Pointer Events Bypass for Search Click */
+    .welcome-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-left: 5px solid var(--accent-orange);
+        border-radius: 20px;
+        max-width: 450px;
+        border: 1px solid rgba(255,255,255,0.15);
+        animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        z-index: 1;
+        pointer-events: none; 
+    }
+    
+    .welcome-card h4 { color: #ffffff !important; font-weight: 700 !important; }
+    .welcome-card .text-muted { color: rgba(255,255,255,0.85) !important; }
+
+    .icon-box {
+        background: var(--accent-orange);
+        width: 50px; height: 50px;
+        border-radius: 15px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.5rem; color: white;
+    }
+
+    /* Search Container - Layer Priority Fix */
+    .search-container {
+        background: rgba(255, 255, 255, 0.1) !important; 
+        border-radius: 50px;
+        border: 1px solid rgba(255,255,255,0.3) !important; 
+        transition: 0.3s;
+        position: relative;
+        z-index: 20; 
+    }
+
+    .search-container input { 
+        color: #ffffff !important; 
+        font-weight: 500;
+        cursor: text;
+        pointer-events: auto !important;
+    }
+
+    .search-container i { color: #ffffff !important; font-size: 1.1rem; }
+    .search-container input::placeholder { color: rgba(255,255,255,0.6) !important; }
+
+    .search-container:focus-within {
+        border-color: var(--accent-orange) !important;
+        background: rgba(255, 255, 255, 0.15) !important;
+        box-shadow: 0 0 15px rgba(212, 106, 60, 0.2);
+    }
+
+    /* Filter Pills */
+    .btn-filter {
+        border-radius: 50px;
+        padding: 8px 22px;
+        border: 1px solid rgba(255,255,255,0.25);
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff !important;
+        font-weight: 500;
+        transition: 0.3s;
+        font-size: 0.85rem;
+        position: relative;
+        z-index: 20;
+    }
+
+    .btn-filter.active {
+        background: var(--accent-orange) !important;
+        color: white !important;
+        border-color: var(--accent-orange) !important;
+        box-shadow: 0 5px 15px rgba(212, 106, 60, 0.3);
+    }
+
+    /* --- PREMIUM ASSET CARD STYLE --- */
+    .asset-card {
+        border: none;
+        border-radius: 28px;
+        background: #ffffff;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .cover-wrapper {
+        background: #f1f5f4; 
+        padding: 20px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s;
+    }
+
+    .book-cover {
+        height: 160px; /* Responsive height */
+        width: 115px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        transition: 0.5s;
+    }
+
+    .dept-badge {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        background: var(--accent-orange);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .asset-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5) !important;
+    }
+
+    .asset-card:hover .book-cover {
+        transform: rotate(-3deg) scale(1.08);
+    }
+
+    .card-body-custom {
+        padding: 18px;
+        background: #ffffff;
+    }
+
+    .book-title {
+        color: var(--primary-green);
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .book-author {
+        color: #777;
+        font-size: 0.75rem;
+        margin-bottom: 15px;
+    }
+
+    .btn-read {
+        background: var(--primary-green);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        padding: 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        width: 100%;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: 0.3s;
+    }
+
+    .btn-read:hover { background: var(--accent-orange); color: white; }
+
+    /* Mobile Responsive Logic */
+    @media (max-width: 768px) {
+        .book-cover { height: 130px; width: 90px; }
+        .cover-wrapper { padding: 15px; }
+        .asset-card { border-radius: 22px; }
+        .navbar { padding: 0.8rem 1rem; }
+    }
+
+    @keyframes slideInLeft {
+        from { opacity: 0; transform: translateX(-40px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Precision Mobile View Optimization */
+    @media (max-width: 768px) {
+        /* Container padding korachitta grid-ku space kidaikum */
+        .container { padding-left: 12px; padding-right: 12px; }
+        
+        /* Gaps between cards korachitta cards innum clear-ah fit aagum */
+        .row.g-3 { --bs-gutter-x: 10px; --bs-gutter-y: 10px; }
+
+        .asset-card { 
+            border-radius: 20px; 
+            min-height: 260px; /* Standardizing height for alignment */
+        }
+
+        /* Image size-ah mobile-ku fix pannitta alignment maaradhu */
+        .book-cover { 
+            height: 110px; 
+            width: 80px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cover-wrapper { padding: 12px; }
+
+        .card-body-custom { padding: 12px; }
+
+        .book-title { 
+            font-size: 0.8rem; 
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+
+        .book-author { 
+            font-size: 0.65rem; 
+            margin-bottom: 8px; 
+        }
+
+        .btn-read { 
+            padding: 6px; 
+            font-size: 0.75rem; 
+            border-radius: 10px;
+        }
+
+        .dept-badge {
+            font-size: 0.5rem;
+            padding: 3px 8px;
+            bottom: 8px;
+            left: 8px;
+        }
+    }

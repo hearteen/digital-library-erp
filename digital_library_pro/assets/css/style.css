@@ -1,0 +1,161 @@
+/* --- 1. Variable Configuration (Color Palette) --- */
+:root {
+    --primary-green: #1B3C33;   /* Deep Forest Green */
+    --accent-orange: #D46A3C;   /* Terracotta Orange */
+    --background-cream: #F4F1EA; /* Soft Cream */
+    --light-sage: #E8EDE6;      /* Card Background */
+    --text-dark: #122620;
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- 2. General Setup --- */
+html {
+    scroll-behavior: smooth; /* Enables smooth scroll from header */
+}
+
+body {
+    background-color: var(--background-cream);
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Section Anchor Offset for Sticky Header */
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* --- 3. Component Styles (Visual Polishing) --- */
+.btn-accent {
+    background-color: var(--accent-orange);
+    color: white;
+    border: none;
+    transition: var(--transition-smooth);
+}
+
+.btn-accent:hover {
+    background-color: #b5562d;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 106, 60, 0.3);
+}
+
+.highlight-card {
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(0,0,0,0.03) !important;
+}
+
+.highlight-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(27, 60, 51, 0.1) !important;
+    background-color: white !important;
+}
+
+/* Login Page Specific Styles */
+.login-container {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-cream);
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 900px;
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(27, 60, 51, 0.15);
+}
+
+.login-sidebar {
+    background: linear-gradient(135deg, var(--primary-green) 0%, #0a1f1a 100%);
+    color: white;
+    width: 40%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-form-area {
+    width: 60%;
+    padding: 60px;
+}
+
+.mini-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* Form Styles */
+.form-control {
+    background: var(--light-sage);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 12px 20px;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+    background: white;
+    border-color: var(--accent-orange);
+    box-shadow: 0 10px 20px rgba(212, 106, 60, 0.1);
+}
+
+/* Mobile Fix for Login */
+@media (max-width: 768px) {
+    .login-card { flex-direction: column; border-radius: 30px; }
+    .login-form-area { width: 100%; padding: 40px; }
+    .login-sidebar { display: none !important; }
+}
+/* --- 4. Micro-Interactions & Animations --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes pulse-soft {
+    0% { box-shadow: 0 0 0 0 rgba(212, 106, 60, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 106, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 106, 60, 0); }
+}
+
+.pulse-btn {
+    animation: pulse-soft 2s infinite;
+}
+.grayscale-logos img {
+    filter: grayscale(100%); /* Start-la black & white-ah irukkum */
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.grayscale-logos img:hover {
+    filter: grayscale(0%); /* Mouse vacha real color varum */
+    transform: scale(1.1); /* Light-ah zoom aagum */
+}
+/* --- 5. Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    .hero-section {
+        padding: 80px 0;
+        border-radius: 0 0 50px 50px;
+    }
+    .hero-arch {
+        width: 250px;
+        height: 350px;
+        margin-top: 40px;
+    }
+}
